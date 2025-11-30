@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <title>Técnicas - MindFlow</title>
+    <meta name="description" content="Pratique técnicas de relaxamento no MindFlow.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/tokens.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="diario.html">Diário</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="tecnicas.html" class="active">Técnicas</a>
+            <a href="resultados.html">Resultados</a>
+            <a href="config.html">Perfil</a>
+        </nav>
+    </header>
+    <main>
+        <h1 style="margin-top:0;">Exercícios Rápidos</h1>
+        <p style="max-width:680px;">Use estas micro práticas para modular respiração, ritmo de trabalho e tensão muscular. Elas não substituem terapia profissional, mas ajudam a criar autoconsciência.</p>
+        <section id="breathing" class="panel" style="margin-top:var(--spacing-32);">
+            <h2>Respiração 4-7-8</h2>
+            <p><strong>Para que serve:</strong> Ideal para crises de ansiedade ou insônia. O ritmo lento atua como um tranquilizante natural para o sistema nervoso.</p>
+            <p style="font-size:0.9rem; color:var(--text-med);">Como fazer: Inspire por 4s, segure por 7s, expire por 8s.</p>
+            <div style="text-align:center; margin: var(--spacing-24) 0;">
+                <canvas id="breath-canvas" width="200" height="200" style="border:2px solid var(--stroke); border-radius:50%;"></canvas>
+            </div>
+            <div id="timer-display">Pronto para começar</div>
+            <div class="stack-sm" style="margin-top:var(--spacing-16);">
+                <button id="start-breath" class="btn">Iniciar</button>
+                <button id="pause-breath" class="btn subtle">Pausar</button>
+                <button id="reset-breath" class="btn outline">Reset</button>
+            </div>
+        </section>
+        <section id="box-breathing" class="panel">
+            <h2>Respiração Quadrada (Box Breathing)</h2>
+            <p><strong>Para que serve:</strong> Foco imediato e controle de estresse. Usada por militares para recuperar a clareza mental em situações de pressão.</p>
+            <p style="font-size:0.9rem; color:var(--text-med);">Como fazer: 4s inspirando, 4s segurando, 4s expirando, 4s segurando vazio.</p>
+            <div style="display:flex; justify-content:center; margin: var(--spacing-24) 0;">
+                <div id="box-visual" style="width:100px; height:100px; border:4px solid var(--stroke); position:relative; transition: all 0.3s;">
+                    <div id="box-dot" style="width:20px; height:20px; background:var(--primary); border-radius:50%; position:absolute; top:-10px; left:-10px; transition: all 4s linear;"></div>
+                </div>
+            </div>
+            <div id="box-timer-display" style="text-align:center; font-weight:bold; margin-bottom:var(--spacing-16);">Pronto</div>
+            <div class="stack-sm">
+                <button id="start-box" class="btn">Iniciar</button>
+                <button id="stop-box" class="btn outline">Parar</button>
+            </div>
+        </section>
+        <section id="pomodoro" class="panel">
+            <h2>Pomodoro Personalizável</h2>
+            <p><strong>Para que serve:</strong> Produtividade sustentável. Alternar foco intenso com pausas breves evita a fadiga mental e mantém o cérebro ágil.</p>
+            
+            <div style="display:flex; justify-content:center; gap:20px; margin-bottom:var(--spacing-16);">
+                <div style="text-align:center;">
+                    <label for="pomo-work" style="display:block; font-size:0.9rem; color:var(--text-med);">Foco (min)</label>
+                    <input type="number" id="pomo-work" value="25" min="1" max="60" style="width:80px; text-align:center; padding: 10px;">
+                </div>
+                <div style="text-align:center;">
+                    <label for="pomo-break" style="display:block; font-size:0.9rem; color:var(--text-med);">Pausa (min)</label>
+                    <input type="number" id="pomo-break" value="5" min="1" max="30" style="width:80px; text-align:center; padding: 10px;">
+                </div>
+            </div>
+
+            <div id="pomodoro-timer" style="font-size:3rem; font-weight:800; color:var(--primary); margin:var(--spacing-16) 0;">25:00</div>
+            <div id="pomo-status" style="margin-bottom:var(--spacing-16); font-weight:600; color:var(--text-med);">Pronto para focar</div>
+
+            <div class="stack-sm">
+                <button id="start-pomo" class="btn">Iniciar</button>
+                <button id="pause-pomo" class="btn subtle">Pausar</button>
+                <button id="reset-pomo" class="btn outline">Reset</button>
+            </div>
+        </section>
+        <section id="stretches" class="panel">
+            <h2>Alongamentos</h2>
+            <p><strong>Para que serve:</strong> Alívio físico. Essencial para quem trabalha sentado, ajuda a liberar a tensão acumulada nos ombros e pescoço.</p>
+            <div class="auto-grid" style="--min:260px;">
+                <div class="stretch-card" data-time="60">
+                    <img src="../assets/img/icons/stretch.svg" alt="Ícone alongamento">
+                    <h3>Pescoço Lateral</h3>
+                    <p>Incline suavemente a cabeça para um lado, mantenha a postura ereta e respire profundo.</p>
+                    <button class="btn subtle">Iniciar 60s</button>
+                    <div class="visual-timer-bar"><div class="visual-timer-fill" style="width:0%"></div></div>
+                </div>
+                <div class="stretch-card" data-time="60">
+                    <img src="../assets/img/icons/stretch.svg" alt="Ícone alongamento">
+                    <h3>Ombros</h3>
+                    <p>Eleve e gire os ombros para trás lentamente, liberando tensão acumulada.</p>
+                    <button class="btn subtle">Iniciar 60s</button>
+                    <div class="visual-timer-bar"><div class="visual-timer-fill" style="width:0%"></div></div>
+                </div>
+                <div class="stretch-card" data-time="60">
+                    <img src="../assets/img/icons/stretch.svg" alt="Ícone alongamento">
+                    <h3>Coluna</h3>
+                    <p>Sentado, gire o tronco segurando o encosto da cadeira para alongar região torácica.</p>
+                    <button class="btn subtle">Iniciar 60s</button>
+                    <div class="visual-timer-bar"><div class="visual-timer-fill" style="width:0%"></div></div>
+                </div>
+            </div>
+        </section>
+        <section id="guided-journal" class="panel">
+            <h2>Diário Guiado</h2>
+            <p><strong>Para que serve:</strong> Processamento emocional. Escrever sobre sentimentos ajuda a organizar pensamentos caóticos e cultivar gratidão.</p>
+            <div id="journal-prompts" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn" id="gratitude-btn">Exercício de Gratidão</button>
+                <button class="btn" id="reflection-btn">Reflexão Diária</button>
+                <button class="btn outline" id="history-btn">Ver Histórico</button>
+            </div>
+            <div id="journal-output" style="margin-top: var(--spacing-16);"></div>
+            <div id="journal-history" style="margin-top: var(--spacing-16); display:none; max-height: 300px; overflow-y: auto;"></div>
+        </section>
+        <section id="mini-meditation" class="panel">
+            <h2>Mini-Meditação</h2>
+            <p><strong>Para que serve:</strong> Reset mental. Uma pausa rápida para sair do piloto automático, reduzir a ruminação e voltar ao momento presente.</p>
+            <div id="meditation-visual" class="meditation-visual"></div>
+            <div id="meditation-timer">2:00</div>
+            
+            <div style="margin: var(--spacing-16) 0; display:flex; align-items:center; justify-content:center; gap:10px;">
+                <label class="switch">
+                    <input type="checkbox" id="voice-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <label for="voice-toggle" style="margin:0; cursor:pointer;">Narração por Voz</label>
+            </div>
+
+            <button id="start-meditation" class="btn">Iniciar</button>
+            <div id="meditation-instructions" style="margin-top: var(--spacing-16); min-height: 60px; font-style: italic;"></div>
+        </section>
+        <section id="sound-player" class="panel">
+            <h2>Player de Sons Ambiente</h2>
+            <p><strong>Para que serve:</strong> Foco e Isolamento. Mascara ruídos externos distrativos e ajuda a entrar no estado de fluxo (flow) ou relaxamento profundo.</p>
+            <div style="margin-bottom:var(--spacing-16); display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <label for="sound-timer" style="margin:0;">Timer (min):</label>
+                <input type="number" id="sound-timer" value="30" min="1" max="120" style="width:80px;">
+                <button id="set-sound-timer" class="btn subtle" style="padding:8px 16px; font-size:0.8rem;">Definir</button>
+                <button id="focus-mix-btn" class="btn outline" style="padding:8px 16px; font-size:0.8rem;">Modo Foco (Mix)</button>
+                <span id="sound-timer-display" style="font-size:0.9rem; color:var(--primary);"></span>
+            </div>
+            <div class="auto-grid" style="--min:200px;">
+                <div class="sound-card" data-sound="rain">
+                    <h3>🌧️ Chuva</h3>
+                    <input type="range" class="sound-volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume Chuva">
+                    <button class="btn toggle-sound">Play/Pause</button>
+                </div>
+                <div class="sound-card" data-sound="ocean">
+                    <h3>🌊 Mar</h3>
+                    <input type="range" class="sound-volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume Mar">
+                    <button class="btn toggle-sound">Play/Pause</button>
+                </div>
+                <div class="sound-card" data-sound="wind">
+                    <h3>🍃 Vento Suave</h3>
+                    <input type="range" class="sound-volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume Vento">
+                    <button class="btn toggle-sound">Play/Pause</button>
+                </div>
+                <div class="sound-card" data-sound="brown">
+                    <h3>🟤 Ruído Marrom</h3>
+                    <input type="range" class="sound-volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume Ruído Marrom">
+                    <button class="btn toggle-sound">Play/Pause</button>
+                </div>
+                <div class="sound-card" data-sound="white">
+                    <h3>⚪ Ruído Branco</h3>
+                    <input type="range" class="sound-volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume Ruído Branco">
+                    <button class="btn toggle-sound">Play/Pause</button>
+                </div>
+                <div class="sound-card" data-sound="binaural">
+                    <h3>🎧 Binaural (Theta)</h3>
+                    <input type="range" class="sound-volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume Binaural">
+                    <button class="btn toggle-sound">Play/Pause</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Este site não substitui atendimento profissional. Em caso de crise, ligue para CVV (188) ou procure um CAPS.</p>
+    </footer>
+    <div id="toast" aria-live="polite" aria-atomic="true"></div>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/techniques.js"></script>
+</body>
+</html>

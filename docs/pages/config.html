@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <title>Configurações & Perfil - MindFlow</title>
+    <link rel="stylesheet" href="../assets/css/tokens.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+  <header>
+            <nav>
+            <a href="../index.html">Home</a>
+            <a href="diario.html">Diário</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="tecnicas.html">Técnicas</a>
+            <a href="resultados.html">Resultados</a>
+            <a href="config.html" class="active">Perfil</a>
+        </nav>
+  </header>
+  <main>
+    <h1 style="margin-top:0;">Configurações</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="profile">Perfil</button>
+        <button class="tab-btn" data-tab="appearance">Aparência</button>
+        <button class="tab-btn" data-tab="data">Dados</button>
+    </div>
+
+    <div id="profile" class="tab-content active">
+        <section class="panel">
+            <h2>Seu Perfil</h2>
+            <div style="display:flex; align-items:center; gap:20px; margin-bottom:var(--spacing-24);">
+                <div id="avatar-display" style="width:80px; height:80px; background:var(--surface-alt); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:3rem; border:2px solid var(--primary);">
+                    😀
+                </div>
+                <div>
+                    <h3 id="name-display" style="margin:0;">Visitante</h3>
+                    <p style="margin:0; color:var(--text-med); font-size:0.9rem;">Perfil Local</p>
+                </div>
+            </div>
+            <form id="profile-form" class="stack-sm">
+                <label>Nome ou Apelido
+                    <input id="profile-name" type="text" maxlength="40" placeholder="Como quer ser chamado?">
+                </label>
+                <label>Avatar (Emoji)
+                    <input id="profile-avatar" type="text" maxlength="2" placeholder="Escolha um emoji (ex: 🦊)">
+                </label>
+                <button class="btn" type="submit">Salvar Alterações</button>
+            </form>
+        </section>
+    </div>
+
+    <div id="appearance" class="tab-content">
+        <section class="panel">
+            <h2>Preferências Visuais</h2>
+            <form id="prefs-form" class="stack-sm">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--stroke);">
+                    <label for="pref-light-mode" style="margin:0;">Modo Claro</label>
+                    <label class="switch">
+                        <input type="checkbox" id="pref-light-mode">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--stroke);">
+                    <label for="pref-dark-mode" style="margin:0;">Modo Escuro</label>
+                    <label class="switch">
+                        <input type="checkbox" id="pref-dark-mode">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--stroke);">
+                    <label for="pref-high-contrast" style="margin:0;">Alto Contraste</label>
+                    <label class="switch">
+                        <input type="checkbox" id="pref-high-contrast">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--stroke);">
+                    <label for="pref-color-blind" style="margin:0;">Modo Daltônico</label>
+                    <label class="switch">
+                        <input type="checkbox" id="pref-color-blind">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <button class="btn" type="submit" style="margin-top:var(--spacing-16);">Aplicar Preferências</button>
+            </form>
+        </section>
+    </div>
+
+    <div id="data" class="tab-content">
+        <section class="panel">
+            <h2>Gerenciamento de Dados</h2>
+            <p>Seus dados ficam salvos apenas neste navegador (LocalStorage).</p>
+            
+            <div class="stack-sm" style="margin-top:var(--spacing-24);">
+                <button id="export-data" class="btn outline">📥 Exportar Backup (JSON)</button>
+                <div style="display:flex; gap:10px;">
+                    <input type="file" id="import-file" accept=".json" style="display:none;">
+                    <button id="import-btn" class="btn outline">📤 Importar Backup</button>
+                </div>
+                <hr style="border:0; border-top:1px solid var(--stroke); margin:var(--spacing-16) 0;">
+                <button id="clear-data" class="btn" style="--btn-bg:var(--danger); --btn-hover:var(--danger);">🗑️ Apagar Tudo</button>
+            </div>
+        </section>
+        
+        <section class="panel" style="margin-top:var(--spacing-24);">
+            <h2>Notificações (Teste)</h2>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:var(--spacing-16);">
+                <label for="pref-reminder" style="margin:0;">Horário Lembrete:</label>
+                <input type="time" id="pref-reminder">
+                <button id="save-reminder" class="btn subtle">Salvar</button>
+            </div>
+            <button id="test-notify" class="btn outline">Testar Notificação Agora</button>
+        </section>
+    </div>
+
+  </main>
+  <footer>
+    <p>Este site não substitui atendimento profissional. Em caso de crise, ligue para CVV (188) ou procure um CAPS.</p>
+  </footer>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tabs Logic
+      const tabs = document.querySelectorAll('.tab-btn');
+      const contents = document.querySelectorAll('.tab-content');
+
+      tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+              tabs.forEach(t => t.classList.remove('active'));
+              contents.forEach(c => c.classList.remove('active'));
+              tab.classList.add('active');
+              document.getElementById(tab.dataset.tab).classList.add('active');
+          });
+      });
+
+      // Elements
+      const profileForm = document.getElementById('profile-form');
+      const prefsForm = document.getElementById('prefs-form');
+      const nameInput = document.getElementById('profile-name');
+      const avatarInput = document.getElementById('profile-avatar');
+      const nameDisplay = document.getElementById('name-display');
+      const avatarDisplay = document.getElementById('avatar-display');
+      
+      const prefLightMode = document.getElementById('pref-light-mode');
+      const prefContrast = document.getElementById('pref-high-contrast');
+      const prefColorBlind = document.getElementById('pref-color-blind');
+      const prefDarkMode = document.getElementById('pref-dark-mode');
+      
+      const prefReminder = document.getElementById('pref-reminder');
+      const saveReminderBtn = document.getElementById('save-reminder');
+      const testNotify = document.getElementById('test-notify');
+      
+      const exportBtn = document.getElementById('export-data');
+      const importBtn = document.getElementById('import-btn');
+      const importFile = document.getElementById('import-file');
+      const clearBtn = document.getElementById('clear-data');
+
+      // Load Data
+      function loadProfile() {
+          const profile = Storage.get('profile') || {};
+          nameInput.value = profile.name || '';
+          avatarInput.value = profile.avatar || '';
+          nameDisplay.textContent = profile.name || 'Visitante';
+          avatarDisplay.textContent = profile.avatar || '😀';
+      }
+
+      function loadPrefs() {
+          const prefs = Storage.get('prefs') || {};
+          prefLightMode.checked = !!prefs.lightMode;
+          prefContrast.checked = !!prefs.highContrast;
+          prefColorBlind.checked = !!prefs.colorBlind;
+          prefDarkMode.checked = !!prefs.darkMode; // Default might be true in CSS, but here we control override
+          if(prefs.reminder) prefReminder.value = prefs.reminder;
+          applyPrefClasses();
+      }
+
+      loadProfile();
+      loadPrefs();
+
+      // Mutual Exclusivity Logic
+      prefLightMode.addEventListener('change', () => {
+          if(prefLightMode.checked) prefDarkMode.checked = false;
+      });
+      prefDarkMode.addEventListener('change', () => {
+          if(prefDarkMode.checked) prefLightMode.checked = false;
+      });
+
+      // Handlers
+      profileForm.addEventListener('submit', e => {
+        e.preventDefault();
+        Storage.set('profile', { name: nameInput.value.trim(), avatar: avatarInput.value.trim() });
+        loadProfile();
+        UI.showToast('Perfil atualizado!');
+      });
+
+      prefsForm.addEventListener('submit', e => {
+        e.preventDefault();
+        savePrefs();
+        UI.showToast('Preferências visuais salvas!');
+      });
+
+      saveReminderBtn.addEventListener('click', () => {
+          savePrefs();
+          UI.showToast('Lembrete agendado!');
+          scheduleReminder();
+      });
+
+      function savePrefs() {
+          Storage.set('prefs', { 
+              lightMode: prefLightMode.checked,
+              highContrast: prefContrast.checked, 
+              colorBlind: prefColorBlind.checked, 
+              darkMode: prefDarkMode.checked, 
+              reminder: prefReminder.value 
+          });
+          applyPrefClasses();
+      }
+
+      function applyPrefClasses(){
+        document.documentElement.classList.toggle('light-mode', prefLightMode.checked);
+        document.documentElement.classList.toggle('high-contrast', prefContrast.checked);
+        document.documentElement.classList.toggle('color-blind', prefColorBlind.checked);
+        document.documentElement.classList.toggle('dark-mode', prefDarkMode.checked);
+      }
+
+      // Data Management
+      exportBtn.addEventListener('click', () => {
+          const data = {
+              profile: Storage.get('profile'),
+              prefs: Storage.get('prefs'),
+              quizResults: Storage.get('quiz_results'),
+              gratitude: Storage.get('gratitude'),
+              reflection: Storage.get('reflection')
+          };
+          const blob = new Blob([JSON.stringify(data, null, 2)], {type : 'application/json'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `mindflow-backup-${new Date().toISOString().slice(0,10)}.json`;
+          a.click();
+          UI.showToast('Backup baixado!');
+      });
+
+      importBtn.addEventListener('click', () => importFile.click());
+
+      importFile.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (event) => {
+              try {
+                  const data = JSON.parse(event.target.result);
+                  if (data.profile) Storage.set('profile', data.profile);
+                  if (data.prefs) Storage.set('prefs', data.prefs);
+                  if (data.quizResults) Storage.set('quiz_results', data.quizResults);
+                  if (data.gratitude) Storage.set('gratitude', data.gratitude);
+                  if (data.reflection) Storage.set('reflection', data.reflection);
+                  
+                  loadProfile();
+                  loadPrefs();
+                  UI.showToast('Dados importados com sucesso!');
+              } catch (err) {
+                  UI.showToast('Erro ao importar arquivo.');
+                  console.error(err);
+              }
+          };
+          reader.readAsText(file);
+      });
+
+      clearBtn.addEventListener('click', () => {
+          if(confirm('Tem certeza? Isso apagará todo o seu histórico e configurações.')) {
+              localStorage.clear();
+              location.reload();
+          }
+      });
+
+      // Notifications
+      testNotify.addEventListener('click', () => {
+          UI.showToast('🔔 Teste: Lembre-se de respirar fundo!');
+      });
+
+      function scheduleReminder(){
+        const prefs = Storage.get('prefs') || {}; 
+        if(!prefs.reminder) return;
+        // Simple simulation logic
+        console.log('Lembrete definido para ' + prefs.reminder);
+      }
+    });
+  </script>
+</body>
+</html>
