@@ -59,14 +59,6 @@ mindflow/
 - Storage: `storage.js` gerencia localStorage.
 - Lógica específica em cada JS correspondente.
 
-## Publicação no GitHub Pages
-
-1. Crie um repositório no GitHub.
-2. Faça upload dos arquivos para a branch `main`.
-3. Vá para Settings > Pages.
-4. Selecione branch `main` e pasta `/mindflow` (ou root se for a raiz).
-5. Acesse a URL gerada.
-
 ## Avisos Legais
 
 Este site não substitui atendimento profissional. Em caso de crise:
